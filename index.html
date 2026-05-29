@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Générateur de CV de Koby</title>
+    <style>
+        /* --- CORE OUTIL KOBY (DARK BLUE ENERGIE MODE) --- */
+        :root {
+            --primary: #f8fafc;
+            --primary-light: #cbd5e1;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --success: #10b981;
+            --success-hover: #059669;
+            --danger: #ef4444;
+            --bg: #0b0f19; 
+            --card: #171e2e; 
+            --card-dark: #090d16;
+            --text: #94a3b8;
+            --text-muted: #64748b;
+            --border: #242f47;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px 10px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            box-sizing: border-box;
+        }
+
+        .header-tool {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .koby-brand {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #a855f7; 
+            font-weight: 800;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        header h1 { 
+            color: var(--primary); 
+            font-size: 28px; 
+            font-weight: 800; 
+            margin: 0 0 8px 0; 
+            letter-spacing: -0.5px; 
+        }
+        
+        p.subtitle { 
+            color: var(--primary-light); 
+            font-size: 14px; 
+            margin: 0; 
+        }
+        
+        h2 { 
+            color: var(--primary); 
+            font-size: 18px; 
+            font-weight: 700; 
+            margin-top: 35px; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding-bottom: 8px; 
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-num {
+            background: #a855f7; 
+            color: white; 
+            border-radius: 50%; 
+            width: 24px; 
+            height: 24px;
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 12px; 
+            font-weight: bold;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .help-text { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: var(--primary-light); }
+
+        input, select, textarea {
+            width: 100%; 
+            padding: 12px 14px; 
+            border: 1px solid var(--border); 
+            border-radius: var(--radius); 
+            box-sizing: border-box; 
+            font-size: 14px; 
+            color: var(--primary); 
+            background-color: var(--card-dark); 
+            transition: all 0.2s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus { 
+            outline: none; 
+            border-color: var(--accent); 
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); 
+        }
+        
+        .grid-2, .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+        @media (min-width: 600px) {
+            body { padding: 40px 20px; }
+            .container { padding: 45px; }
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+            .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+        }
+
+        .block-dynamic { 
+            border: 1px solid var(--border); 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            background: rgba(9, 13, 22, 0.5); 
+            border-radius: 16px; 
+            position: relative; 
+        }
+        
+        .slider-container { 
+            margin: 0 0 15px 0; 
+            padding: 12px; 
+            background: var(--card-dark); 
+            border-radius: 10px; 
+            border: 1px solid var(--border); 
+            max-width: 280px; 
+        }
+        
+        .slider-label { 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 12.5px; 
+            font-weight: 600; 
+            margin-bottom: 6px; 
+            color: var(--primary-light); 
+        }
+
+        .exp-slider { width: 100%; max-width: 250px; display: block; }
+
+        .keyword-bank { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 6px; 
+            margin-top: 10px; 
+            background: var(--card-dark); 
+            padding: 10px; 
+            border-radius: var(--radius); 
+            border: 1px solid var(--border); 
+        }
+        
+        .keyword-tag { 
+            background: #171e2e; 
+            color: #38bdf8; 
+            border: 1px solid var(--border); 
+            padding: 6px 12px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            user-select: none;
+            transition: all 0.15s ease; 
+        }
+        
+        .keyword-tag:hover { 
+            background: var(--accent); 
+            color: white; 
+            border-color: var(--accent); 
+        }
+
+        button { 
+            background-color: var(--accent); 
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: var(--radius); 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            transition: all 0.2s ease; 
+        }
+        
+        button:hover { background-color: var(--accent-hover); }
+        .btn-secondary { background-color: transparent; color: var(--primary-light); border: 1px solid var(--border); }
+        .btn-secondary:hover { background-color: var(--card-dark); }
+        .btn-danger { background-color: transparent; color: #f87171; padding: 6px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #7f1d1d; }
+        .btn-danger:hover { background-color: #7f1d1d; color: white; }
+        .btn-submit { width: 100%; padding: 16px; font-size: 16px; font-weight: 700; background-color: var(--success); margin-top: 30px; border-radius: var(--radius); }
+        .btn-submit:hover { background-color: var(--success-hover); }
+
+        #page-overflow-alert { 
+            display: none; 
+            background-color: #451a03; 
+            border-left: 4px solid #ea580c; 
+            color: #ffedd5; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+            font-weight: 600; 
+            font-size: 13.5px; 
+            text-align: center;
+        }
+
+        /* --- LOGIQUE PREVISUALISATION ET RENDER VECTORIEL A4 --- */
+        #cv-preview { display: none; background: #475569; padding: 20px 0; }
+        
+        .cv-page { 
+            width: 210mm; 
+            height: 297mm;
+            max-height: 297mm; 
+            margin: 0 auto; 
+            background: white; 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); 
+            box-sizing: border-box; 
+            overflow: hidden; 
+            position: relative;
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact;
+        }
+
+        .cv-item-sub { font-style: italic; color: #64748b; margin: 2px 0 6px 0; font-size: 12px; display: flex; justify-content: space-between; }
+        .cv-item-desc { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; }
+        .cv-item-desc li { margin-bottom: 2px; }
+
+        /* THEMES DES CV CORRIGÉS ET RESTAURÉS (AVEC MARGES MARQUÉES) */
+        .theme-stephane { display: grid; grid-template-columns: 32% 68%; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .theme-stephane .cv-left { background-color: #1e293b; color: #f8fafc; padding: 45px 24px; }
+        .theme-stephane .cv-right { background-color: #ffffff; color: #0f172a; padding: 45px 35px; }
+        .theme-stephane h2 { font-size: 24px; font-weight: 700; text-transform: uppercase; margin: 0; color: #38bdf8; letter-spacing: 0.5px; border: none; padding: 0; background: none; }
+        .theme-stephane .cv-title-main { color: #0f172a; font-size: 20px; font-weight: 800; text-transform: uppercase; border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 25px; }
+        .theme-stephane h3 { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 30px; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 4px; color: #38bdf8; }
+        .theme-stephane .cv-right h3 { color: #1e293b; border-bottom: 1px solid #e2e8f0; }
+        .theme-stephane .badge { background: #334155; color: #f1f5f9; padding: 5px 10px; border-radius: 4px; display: inline-block; margin: 3px; font-size: 11px; }
+        .theme-stephane .cv-item-title { font-size: 14px; font-weight: 700; color: #1e293b; margin: 0; }
+        .theme-stephane .cv-meta-label { font-size: 10px; text-transform: uppercase; font-weight: 600; opacity: 0.6; display: block; margin-top: 8px; }
+        .theme-stephane .cv-meta-value { font-size: 12px; display: block; }
+
+        .theme-minimal { display: block; padding: 55px 70px; font-family: "Didot", "Georgia", serif; color: #111111; background-color: #ffffff; }
+        .theme-minimal .cv-header-grid { text-align: center; margin-bottom: 20px; }
+        .theme-minimal h2 { font-size: 34px; font-weight: 300; text-transform: uppercase; letter-spacing: 4px; display: inline-block; margin: 0; color: #111111; border-bottom: 1px solid #111111; padding-bottom: 8px; text-align: center; background: none; }
+        .theme-minimal .cv-title-main { text-align: center; font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #555; margin-top: 15px; }
+        .theme-minimal h3 { font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; text-align: left; margin-top: 35px; margin-bottom: 15px; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px; color: #111111; }
+        .theme-minimal .badge { background: #f5f5f5; color: #222; padding: 4px 10px; margin: 3px; display: inline-block; font-size: 10.5px; font-family: -apple-system, sans-serif; font-weight: 500; border-radius: 2px; }
+        .theme-minimal .cv-item-title { font-family: -apple-system, sans-serif; font-size: 13.5px; font-weight: 700; color: #111111; margin: 0; text-transform: uppercase; }
+        .theme-minimal .cv-meta-label { font-weight: 700; font-family: -apple-system, sans-serif; font-size: 10px; text-transform: uppercase; color: #777; margin-right: 4px; }
+        .theme-minimal .cv-meta-value { display: inline-block; font-family: -apple-system, sans-serif; font-size: 12px; margin-right: 20px; color: #333; }
+        .theme-minimal .contact-minimal-wrapper { text-align: center; margin-bottom: 25px; border-bottom: 1px dashed #e5e5e5; padding-bottom: 15px; }
+
+        .theme-creatif { display: grid; grid-template-columns: 30% 70%; font-family: "Garamond", "Georgia", serif; background-color: #fcfbfa; }
+        .theme-creatif .cv-left { background-color: #f4f1ea; color: #2d2522; padding: 45px 24px; border-right: 1px solid #e3dec3; }
+        .theme-creatif .cv-right { background-color: #fcfbfa; color: #2d2522; padding: 45px 40px; }
+        .theme-creatif h2 { font-size: 28px; font-weight: 400; color: #581c22; margin: 0; text-transform: uppercase; letter-spacing: 1px; border: none; text-align: left; background: none; }
+        .theme-creatif .cv-title-main { color: #581c22; font-family: -apple-system, sans-serif; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 35px; border-bottom: 1px solid #b89047; padding-bottom: 8px; }
+        .theme-creatif h3 { font-family: -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 30px; margin-bottom: 12px; color: #581c22; border-bottom: 1px solid #b89047; padding-bottom: 3px; }
+        .theme-creatif .badge { background: #581c22; color: #fcfbfa; padding: 4px 10px; display: inline-block; margin: 3px; font-size: 11px; font-family: -apple-system, sans-serif; }
+        .theme-creatif .cv-item-title { font-family: -apple-system, sans-serif; font-size: 14px; font-weight: 700; color: #2d2522; margin: 0; }
+        .theme-creatif .cv-meta-label { font-family: -apple-system, sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; color: #b89047; display: block; margin-top: 10px; }
+        .theme-creatif .cv-meta-value { font-family: -apple-system, sans-serif; font-size: 12.5px; display: block; color: #2d2522; }
+
+        .theme-tech { display: grid; grid-template-columns: 33% 67%; font-family: "Segoe UI", system-ui, sans-serif; background: #ffffff; }
+        .theme-tech .cv-left { background-color: #0f172a; color: #f1f5f9; padding: 45px 22px; }
+        .theme-tech .cv-right { background-color: #ffffff; color: #334155; padding: 45px 35px; }
+        .theme-tech h2 { font-size: 26px; font-weight: 800; color: #ffffff; margin: 0; text-transform: uppercase; background: none; border: none; }
+        .theme-tech .cv-title-main { color: #10b981; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 30px; }
+        .theme-tech h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #10b981; margin-top: 30px; margin-bottom: 12px; letter-spacing: 1px; }
+        .theme-tech .cv-right h3 { color: #0f172a; border-left: 3px solid #10b981; padding-left: 8px; }
+        .theme-tech .badge { background: #1e293b; color: #10b981; padding: 5px 10px; border-radius: 20px; display: inline-block; margin: 3px; font-size: 11px; font-weight: 600; }
+        .theme-tech .cv-item-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
+        .theme-tech .cv-meta-label { font-size: 10px; text-transform: uppercase; font-weight: 700; color: #64748b; margin-top: 8px; display: block; }
+        .theme-tech .cv-meta-value { font-size: 12.5px; display: block; color: #cbd5e1; }
+
+        .theme-classic { display: block; padding: 50px 55px; font-family: "Times New Roman", Times, serif; color: #000000; }
+        .theme-classic .cv-header-grid { text-align: left; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .theme-classic h2 { font-size: 28px; font-weight: bold; text-transform: uppercase; margin: 0; font-family: serif; background: none; border: none; text-align: left;}
+        .theme-classic .cv-title-main { font-size: 16px; font-weight: bold; text-transform: uppercase; color: #333; margin-bottom: 15px; letter-spacing: 0.5px; }
+        .theme-classic h3 { font-size: 13px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #000; padding-bottom: 2px; margin-top: 25px; margin-bottom: 12px; }
+        .theme-classic .badge { background: none; border: none; color: #000; padding: 0; margin-right: 12px; display: inline-block; font-size: 13px; font-weight: bold; }
+        .theme-classic .badge::after { content: " •"; }
+        .theme-classic .badge:last-child::after { content: ""; }
+        .theme-classic .cv-item-title { font-size: 14px; font-weight: bold; margin: 0; }
+        .theme-classic .cv-meta-value { font-size: 12.5px; font-family: sans-serif; }
+        .theme-classic .contact-classic-right { text-align: right; font-family: sans-serif; font-size: 12px; line-height: 1.4; color: #444; }
+
+        /* PARAMÈTRE POUR SUPPRIMER LES EN-TÊTES DE NAVIGATEUR EN GARDANT LES MARGES DU CV INTERNE */
+        @page { size: A4; margin: 0mm; }
+        @media print {
+            body { padding: 0; background: white; }
+            body * { visibility: hidden; }
+            #cv-preview, #cv-preview * { visibility: visible; }
+            #cv-preview { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; padding: 0; box-shadow: none; overflow: hidden; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="form-container">
+    <div class="header-tool">
+        <span class="koby-brand">Le Générateur de Koby</span>
+        <h1>Créateur de CV Professionnel</h1>
+        <p class="subtitle">Remplissez le formulaire guidé pour obtenir un CV Premium calibré sur une seule page A4.</p>
+        <button type="button" class="btn-secondary" onclick="restaurerDernierCV()" style="margin-top: 15px; font-size: 13px; padding: 8px 16px; border-color: #a855f7; color: #c084fc;">📂 Charger mon dernier CV sauvegardé</button>
+    </div>
+    
+    <!-- Choix du Design -->
+    <h2><span class="section-num">1</span>Modèle & Style Visuel</h2>
+    <div class="form-group">
+        <label>Sélectionnez la structure esthétique de votre CV :</label>
+        <select id="choix-theme">
+            <option value="theme-stephane">Modèle 1 : L'Asymétrique (Équilibre Moderne & Dynamique)</option>
+            <option value="theme-minimal">Modèle 2 : Le Typographique (Épuré, Sobriété Centrée)</option>
+            <option value="theme-creatif">Modèle 3 : Le Classique Parisien (Élégance Bordeaux & Lignes Or)</option>
+            <option value="theme-tech">Modèle 4 : Le Graphique Linéaire (Structure Anthracite & Émeraude)</option>
+            <option value="theme-classic">Modèle 5 : L'Académique Universel (Rendu Traditionnel Sûr)</option>
+        </select>
+    </div>
+
+    <!-- Informations Personnelles -->
+    <h2><span class="section-num">2</span>Informations Personnelles</h2>
+    <div class="grid-2">
+        <div class="form-group"><label>Prénom</label><input type="text" id="prenom" placeholder="Ex: Jean"></div>
+        <div class="form-group"><label>Nom</label><input type="text" id="nom" placeholder="Ex: Dupont"></div>
+    </div>
+    <div class="form-group">
+        <label>Titre du CV / Métier ciblé</label>
+        <input type="text" id="titre-cv" placeholder="Ex: CONSEILLER DE VENTE / EQUIPIER DE RESTAURATION">
+    </div>
+
+    <!-- Bibliothèque de Profils -->
+    <div class="form-group">
+        <label>Générateur de présentation (Profil)</label>
+        <select id="select-profil-template" onchange="appliquerProfilTemplate(this.value)">
+            <option value="">-- Choisir un modèle de texte automatique --</option>
+            <option value="etudiant">Modèle 1 : Étudiant (Recherche Job étudiant / Temps partiel)</option>
+            <option value="polyvalent">Modèle 2 : Profil Polyvalent (Dynamique, prêt à s'investir)</option>
+            <option value="standard">Modèle 3 : Standard Professionnel (Rigoureux et axé résultats)</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Profil / Accroche finale</label>
+        <textarea id="profil" rows="3" placeholder="Sélectionnez un modèle au-dessus ou écrivez votre propre présentation..."></textarea>
+    </div>
+    
+    <div class="grid-3">
+        <div class="form-group">
+            <label>Âge</label>
+            <input type="number" id="age" min="0" oninput="if(this.value < 0) this.value = 0;" placeholder="Ex: 22">
+        </div>
+        <div class="form-group"><label>Code Postal</label><input type="text" id="cp" placeholder="Ex: 75011"></div>
+        <div class="form-group"><label>Ville</label><input type="text" id="ville" placeholder="Ex: Paris"></div>
+    </div>
+    <div class="grid-3">
+        <div class="form-group">
+            <label>Téléphone</label>
+            <input type="text" id="telephone" placeholder="Ex: 0603479369" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0,10);">
+            <span class="help-text">Entrez les 10 chiffres collés, le générateur gère les espaces automatiques.</span>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="Ex: jean.dupont@email.com"></div>
+        <div class="form-group"><label>Permis (Optionnel)</label><input type="text" id="permis" placeholder="Ex: Permis B"></div>
+    </div>
+
+    <!-- Compétences, Langues & Qualités -->
+    <h2><span class="section-num">3</span>Compétences & Atouts (Sélection en un clic)</h2>
+    
+    <!-- Banque de Mots-Clés -->
+    <div class="form-group">
+        <label>Banque de Compétences : Cliquez pour ajouter</label>
+        <div class="keyword-bank">
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Accueil client')">Accueil client</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Tenue de caisse')">Tenue de caisse</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Gestion des stocks')">Gestion des stocks</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Mise en rayon')">Mise en rayon</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Service en salle')">Service en salle</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Normes HACCP')">Normes HACCP</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Préparation de commandes')">Préparation de commandes</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Gestion du courrier')">Gestion du courrier</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Prise de rendez-vous')">Prise de rendez-vous</span>
+            <span class="keyword-tag" onclick="ajouterMotCle('competences', 'Maîtrise Excel/Word')">Maîtrise Excel/Word</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Compétences clés finales</label>
+        <input type="text" id="competences" placeholder="Les compétences s'ajoutent ici à chaque clic, séparées par une virgule...">
+    </div>
+
+    <div class="grid-2">
+        <div class="form-group">
+            <label>Langues</label>
+            <input type="text" id="langues" placeholder="Ex: Français (Maternelle), Anglais">
+        </div>
+        <div class="form-group">
+            <label>Banque de Qualités : Cliquez pour ajouter</label>
+            <div class="keyword-bank">
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Ponctuel')">Ponctuel</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Dynamique')">Dynamique</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Polyvalent')">Polyvalent</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Souriant')">Souriant</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Organisé')">Organisé</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Sérieux')">Sérieux</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Autonome')">Autonome</span>
+                <span class="keyword-tag" onclick="ajouterMotCle('qualites', 'Esprit d\'équipe')">Esprit d'équipe</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Qualités / Atouts réels</label>
+        <input type="text" id="qualites" placeholder="Vos qualités sélectionnées apparaîtront ici...">
+    </div>
+
+    <!-- Expériences Professionnelles -->
+    <h2><span class="section-num">4</span>Parcours Professionnel</h2>
+    <div id="experiences-container"></div>
+    <button type="button" class="btn-secondary" onclick="ajouterExperience()">+ Ajouter une expérience</button>
+
+    <!-- Formations -->
+    <h2><span class="section-num">5</span>Formations & Diplômes</h2>
+    <div id="formations-container"></div>
+    <button type="button" class="btn-secondary" onclick="ajouterFormation()">+ Ajouter une formation</button>
+
+    <button onclick="genererCV()" class="btn-submit">Générer et Visualiser le CV</button>
+</div>
+
+<!-- ZONE DE PREVISUALISATION DU CV -->
+<div id="cv-preview">
+    <div class="no-print" style="background: #0f172a; padding: 15px; position: sticky; top: 0; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <div id="page-overflow-alert">
+            <span>⚠️ Attention : Le contenu dépasse les limites d'une seule page A4.</span>
+            <button onclick="kobyDiminuerMissions()" style="background-color: #ea580c; color: white; padding: 6px 12px; margin-left: 15px; font-size: 12.5px; border-radius: 6px;">Koby, optimise mon CV sur 1 page</button>
+        </div>
+        <div style="text-align: center; display: flex; justify-content: center; gap: 15px;">
+            <button onclick="window.print()" style="background-color: #10b981;">Imprimer ou Sauvegarder en PDF</button>
+            <button onclick="retourFormulaire()" class="btn-secondary" style="background:#ef4444; color:white; border:none; margin:0;">Retour aux modifications</button>
+        </div>
+    </div>
+    
+    <div class="cv-page" id="cv-target">
+        <!-- Construit dynamiquement par script -->
+    </div>
+</div>
+
+<script>
+function ajouterMotCle(inputId, mot) {
+    const input = document.getElementById(inputId);
+    let valeurActuelle = input.value.trim();
+    if (valeurActuelle === "") {
+        input.value = mot;
+    } else {
+        let motsArray = valeurActuelle.split(',').map(m => m.trim());
+        if (!motsArray.includes(mot)) {
+            input.value = valeurActuelle + ", " + mot;
+        }
+    }
+}
+
+const bibliothequeProfils = {
+    "etudiant": "Actuellement étudiant, je suis à la recherche d'un emploi à temps partiel compatible avec mon emploi du temps de cours. Sérieux et impliqué, je souhaite mettre mon énergie au service de votre équipe.",
+    "polyvalent": "Polyvalent, motivé et doté d'un excellent sens du relationnel, je m'adapte facilement à de nouveaux environnements de travail. Rigoureux, je suis prêt à m'investir pleinement dans les missions confiées.",
+    "standard": "Dynamique et organisé, je dispose d'un excellent esprit d'équipe et d'un sens de la relation client. Soucieux de la qualité de mon travail, je souhaite valoriser et développer mes compétences au sein de votre structure."
+};
+
+const dictionnaireMetiers = {
+    "serveur": { titre: "Serveur / Serveuse en salle", missions: ["Accueil, installation et conseil de la clientèle", "Prise de commandes et service rapide des plats et boissons", "Débarrassage, nettoyage et dressage soigné des tables", "Gestion complète de la caisse et des encaissements", "Fidélisation client et traitement des réclamations simples"] },
+    "equipier": { titre: "Équipier Polyvalent de Restauration", missions: ["Accueil des clients au comptoir ou au drive et prise de commandes", "Préparation des produits (burgers, frites) selon les standards", "Respect strict des règles d'hygiène et de la chaîne du froid", "Maintien de la propreté de la cuisine et de la salle", "Aide à la réception et au stockage des marchandises"] },
+    "barman": { titre: "Barman / Barmaid", missions: ["Accueil des clients et préparation des boissons", "Création et réalisation de cocktails selon les fiches techniques", "Entretien du comptoir, de la verrerie et gestion des stocks", "Enregistrement des ventes et encaissement", "Gestion de l'ambiance musicale et du confort des clients"] },
+    "plongeur": { titre: "Plongeur / Agent de cuisine", missions: ["Nettoyage de la vaisselle, des couverts et ustensiles de cuisine", "Entretien et désinfection des plans de travail et des sols", "Aide ponctuelle en cuisine pour la préparation des ingrédients", "Tri des déchets et évacuation des poubelles selon les normes", "Vérification des stocks de produits de nettoyage"] },
+    "vendeur": { titre: "Vendeur / Conseiller client", missions: ["Accueil, écoute et accompagnement des clients", "Mise en rayon des produits, étiquetage et valorisation", "Opérations d'encaissement et fidélisation de la clientèle", "Participation aux inventaires et suivi des stocks", "Maintien de la propreté et de l'attractivité de la surface de vente"] },
+    "hote_caisse": { titre: "Hôte / Hôtesse de Caisse", missions: ["Accueil chaleureux des clients au moment du passage en caisse", "Enregistrement fiable des articles et encaissement", "Vérification des fonds de caisse et comptage de fin de journée", "Information des clients sur les programmes de fidélité", "Traitement des retours articles et des réclamations simples"] },
+    "prep_commande": { titre: "Préparateur de Commandes / Drive", missions: ["Réception des bons de commande et rassemblement des articles", "Contrôle rigoureux de la qualité et de la conformité des produits", "Emballage soigné et étiquetage des colis", "Acheminement des commandes terminées vers la zone de retrait", "Mise à jour informatique du statut des commandes"] },
+    "manutentionnaire": { titre: "Manutentionnaire", missions: ["Chargement, déchargement et déplacement des marchandises", "Tri et dispatching des colis selon les zones de livraison", "Alimentation des lignes de tri ou des zones de stockage", "Signalement des colis défectueux ou endommagés", "Nettoyage de la zone de travail et tri des emballages"] },
+    "magasinier": { titre: "Magasinier / Gestionnaire de stock", missions: ["Réception des livraisons et contrôle de conformité", "Stockage organisé des produits et saisie des entrées/sorties", "Préparation des commandes internes et colisage", "Optimisation de l'espace de stockage pour faciliter l'accès", "Participation active aux inventaires tournants"] },
+    "agent_entretien": { titre: "Agent d'Entretien / Nettoyage", missions: ["Nettoyage, dépoussiérage et désinfection des locaux", "Aspirateur et lavage des sols (bureaux, sanitaires)", "Vidage des corbeilles et tri sélectif des déchets", "Réapprovisionnement des consommables (savon, papier)", "Suivi de l'état des stocks de produits d'entretien"] },
+    "garde_enfants": { titre: "Baby-sitter / Garde d'enfants", missions: ["Prise en charge des enfants au domicile ou à la sortie d'école", "Organisation d'activités d'éveil ludiques et adaptées", "Préparation des goûters/repas et aide aux devoirs", "Encadrement de la toilette et du rituel du coucher", "Veille constante à la sécurité et communication avec les parents"] },
+    "livreur": { titre: "Livreur / Coursier colis", missions: ["Chargement des colis dans le véhicule selon l'ordre de la tournée", "Livraison à domicile dans le respect des délais prévus", "Contrôle des bons de livraison et émargement par le client", "Gestion des encaissements pour les livraisons contre remboursement", "Entretien du véhicule de fonction"] },
+    "admin": { titre: "Secrétaire / Assistant(e) Administratif(ve)", missions: ["Accueil physique et orientation téléphonique des visiteurs", "Gestion, tri et traitement du courrier et des e-mails", "Planification des réunions et tenue des agendas du service", "Saisie informatique, numérisation et classement de dossiers", "Suivi des commandes de fournitures de bureau"] }
+};
+
+function appliquerProfilTemplate(k) { document.getElementById('profil').value = k ? bibliothequeProfils[k] : ""; }
+
+let expCount = 0;
+let formCount = 0;
+
+function ajouterExperience() {
+    expCount++;
+    const container = document.getElementById('experiences-container');
+    const html = `
+        <div class="block-dynamic" id="exp-${expCount}">
+            <div class="form-group">
+                <label>Méthode de saisie</label>
+                <select class="exp-mode" onchange="changerModeSaisie(${expCount}, this.value)">
+                    <option value="manuel">Écrire manuellement les tâches</option>
+                    <option value="auto">Générer automatiquement d'après un métier type</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="bloc-auto-select-${expCount}" style="display:none;">
+                <label>Choisissez le métier type :</label>
+                <select class="exp-metier-select" onchange="remplirMetierComplet(${expCount})">
+                    <option value="">-- Choisir un métier --</option>
+                    <option value="serveur">Serveur / Extra en salle</option>
+                    <option value="equipier">Équipier Polyvalent (Resto Rapide)</option>
+                    <option value="barman">Barman / Barmaid</option>
+                    <option value="vendeur">Vendeur / Conseiller client</option>
+                    <option value="hote_caisse">Hôte / Hôtesse de Caisse</option>
+                    <option value="prep_commande">Préparateur de Commandes</option>
+                    <option value="manutentionnaire">Manutentionnaire</option>
+                    <option value="magasinier">Magasinier</option>
+                    <option value="agent_entretien">Agent d'Entretien</option>
+                    <option value="garde_enfants">Garde d'enfants</option>
+                    <option value="livreur">Livreur / Coursier colis</option>
+                    <option value="admin">Secrétaire / Assistant(e)</option>
+                </select>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Nombre de missions :</span>
+                        <span id="slider-val-${expCount}" style="color:var(--accent); font-weight:700;">3</span>
+                    </div>
+                    <input type="range" class="exp-slider" min="1" max="5" value="3" oninput="document.getElementById('slider-val-${expCount}').innerText = this.value; remplirMetierComplet(${expCount});">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group"><label>Intitulé du Poste occupé</label><input type="text" class="exp-poste" placeholder="Ex: Serveur polyvalent"></div>
+                <div class="form-group"><label>Entreprise & Ville</label><input type="text" class="exp-entreprise" placeholder="Ex: Le Bistrot - Paris 11e"></div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group"><label>Mois/Année de Début</label><input type="text" class="exp-debut" placeholder="Ex: Mai 2024"></div>
+                <div class="form-group"><label>Mois/Année de Fin</label><input type="text" class="exp-fin" placeholder="Ex: Août 2024"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Détail des missions (Modifiable manuellement)</label>
+                <textarea class="exp-missions-finales" rows="4" placeholder="Les tâches s'afficheront ici..."></textarea>
+            </div>
+            
+            <button type="button" class="btn-danger" onclick="document.getElementById('exp-${expCount}').remove()">Supprimer l'expérience</button>
+        </div>`;
+    container.insertAdjacentHTML('beforeend', html);
+}
+
+function ajouterFormation() {
+    formCount++;
+    const container = document.getElementById('formations-container');
+    const html = `
+        <div class="block-dynamic" id="form-${formCount}">
+            <div class="grid-2">
+                <div class="form-group"><label>Diplôme ou Formation</label><input type="text" class="form-diplome" placeholder="Ex: BTS Management"></div>
+                <div class="form-group"><label>Années / Période</label><input type="text" class="form-date" placeholder="Ex: 2023 - 2025"></div>
+            </div>
+            <div class="form-group"><label>Établissement scolaire & Ville</label><input type="text" class="form-ecole" placeholder="Ex: Lycée Condorcet - Paris"></div>
+            <button type="button" class="btn-danger" onclick="document.getElementById('form-${formCount}').remove()">Supprimer la formation</button>
+        </div>`;
+    container.insertAdjacentHTML('beforeend', html);
+}
+
+function changerModeSaisie(id, mode) {
+    document.getElementById(`bloc-auto-select-${id}`).style.display = mode === 'auto' ? 'block' : 'none';
+}
+
+function remplirMetierComplet(id) {
+    const metierKey = document.querySelector(`#exp-${id} .exp-metier-select`).value;
+    const qty = parseInt(document.querySelector(`#exp-${id} .exp-slider`).value);
+    const inputPoste = document.querySelector(`#exp-${id} .exp-poste`);
+    const textareaMissions = document.querySelector(`#exp-${id} .exp-missions-finales`);
+    
+    if (metierKey && dictionnaireMetiers[metierKey]) {
+        const metierData = dictionnaireMetiers[metierKey];
+        inputPoste.value = metierData.titre;
+        const selection = metierData.missions.slice(0, qty);
+        textareaMissions.value = selection.join("\n");
+    } else {
+        inputPoste.value = "";
+        textareaMissions.value = "";
+    }
+}
+
+function kobyDiminuerMissions() {
+    let optimisationFaite = false;
+    document.querySelectorAll('#experiences-container .block-dynamic').forEach(block => {
+        const mode = block.querySelector('.exp-mode').value;
+        if(mode === 'auto') {
+            const slider = block.querySelector('.exp-slider');
+            let val = parseInt(slider.value);
+            if(val > 1) {
+                slider.value = val - 1;
+                const idMatch = block.id.match(/\d+/);
+                if(idMatch) {
+                    const id = idMatch[0];
+                    document.getElementById(`slider-val-${id}`).innerText = val - 1;
+                    remplirMetierComplet(id);
+                    optimisationFaite = true;
+                }
+            }
+        }
+    });
+    if(optimisationFaite) { genererCV(); } 
+    else { alert("Missions automatiques déjà au minimum."); }
+}
+
+function sauvegarderFormulaireActuel() {
+    const data = {
+        theme: document.getElementById('choix-theme').value,
+        prenom: document.getElementById('prenom').value,
+        nom: document.getElementById('nom').value,
+        titre: document.getElementById('titre-cv').value,
+        profil: document.getElementById('profil').value,
+        age: document.getElementById('age').value,
+        cp: document.getElementById('cp').value,
+        ville: document.getElementById('ville').value,
+        telephone: document.getElementById('telephone').value,
+        email: document.getElementById('email').value,
+        permis: document.getElementById('permis').value,
+        competences: document.getElementById('competences').value,
+        langues: document.getElementById('langues').value,
+        qualites: document.getElementById('qualites').value,
+        experiences: [],
+        formations: []
+    };
+    document.querySelectorAll('#experiences-container .block-dynamic').forEach(block => {
+        data.experiences.push({
+            mode: block.querySelector('.exp-mode').value,
+            poste: block.querySelector('.exp-poste').value,
+            entreprise: block.querySelector('.exp-entreprise').value,
+            debut: block.querySelector('.exp-debut').value,
+            fin: block.querySelector('.exp-fin').value,
+            missions: block.querySelector('.exp-missions-finales').value
+        });
+    });
+    document.querySelectorAll('#formations-container .block-dynamic').forEach(block => {
+        data.formations.push({
+            diplome: block.querySelector('.form-diplome').value,
+            date: block.querySelector('.form-date').value,
+            ecole: block.querySelector('.form-ecole').value
+        });
+    });
+    localStorage.setItem('koby_cv_save', JSON.stringify(data));
+}
+
+function restaurerDernierCV() {
+    const raw = localStorage.getItem('koby_cv_save');
+    if (!raw) { alert("Aucun CV sauvegardé trouvé."); return; }
+    const data = JSON.parse(raw);
+    document.getElementById('choix-theme').value = data.theme;
+    document.getElementById('prenom').value = data.prenom;
+    document.getElementById('nom').value = data.nom;
+    document.getElementById('titre-cv').value = data.titre;
+    document.getElementById('profil').value = data.profil;
+    document.getElementById('age').value = data.age;
+    document.getElementById('cp').value = data.cp;
+    document.getElementById('ville').value = data.ville;
+    document.getElementById('telephone').value = data.telephone;
+    document.getElementById('email').value = data.email;
+    document.getElementById('permis').value = data.permis;
+    document.getElementById('competences').value = data.competences;
+    document.getElementById('langues').value = data.langues;
+    document.getElementById('qualites').value = data.qualites;
+
+    document.getElementById('experiences-container').innerHTML = '';
+    data.experiences.forEach((exp, i) => {
+        ajouterExperience();
+        setTimeout(() => {
+            const idx = i + 1;
+            const b = document.getElementById(`exp-${idx}`);
+            b.querySelector('.exp-mode').value = exp.mode;
+            b.querySelector('.exp-poste').value = exp.poste;
+            b.querySelector('.exp-entreprise').value = exp.entreprise;
+            b.querySelector('.exp-debut').value = exp.debut;
+            b.querySelector('.exp-fin').value = exp.fin;
+            b.querySelector('.exp-missions-finales').value = exp.missions;
+        }, 50);
+    });
+    document.getElementById('formations-container').innerHTML = '';
+    data.formations.forEach((form, i) => {
+        ajouterFormation();
+        setTimeout(() => {
+            const idx = i + 1;
+            const b = document.getElementById(`form-${idx}`);
+            b.querySelector('.form-diplome').value = form.diplome;
+            b.querySelector('.form-date').value = form.date;
+            b.querySelector('.form-ecole').value = form.ecole;
+        }, 50);
+    });
+}
+
+function buildBadgesHTML(value) {
+    if(!value) return '';
+    return value.split(',').map(item => item.trim() !== "" ? `<span class="badge">${item.trim()}</span>` : '').join('');
+}
+
+function genererCV() {
+    sauvegarderFormulaireActuel();
+    const theme = document.getElementById('choix-theme').value;
+    const target = document.getElementById('cv-target');
+    target.className = `cv-page ${theme}`;
+
+    const p = document.getElementById('prenom').value.trim() || "Prénom";
+    const n = document.getElementById('nom').value.trim() || "Nom";
+    const titre = document.getElementById('titre-cv').value.trim() || "TITRE DU POSTE RECHERCHÉ";
+    const profil = document.getElementById('profil').value.trim() || "Texte de présentation des objectifs professionnels...";
+    
+    const cp = document.getElementById('cp').value.trim();
+    const ville = document.getElementById('ville').value.trim();
+    const adresse = (cp || ville) ? `${cp} ${ville}`.trim() : "Non renseignée";
+    const tel = document.getElementById('telephone').value.trim() ? formaterTelephone(document.getElementById('telephone').value.trim()) : "Non renseigné";
+    const mail = document.getElementById('email').value.trim() || "Non renseigné";
+    const age = document.getElementById('age').value.trim() ? `${document.getElementById('age').value.trim()} ans` : "Non renseigné";
+    const permis = document.getElementById('permis').value.trim();
+
+    const compHTML = buildBadgesHTML(document.getElementById('competences').value);
+    const langHTML = buildBadgesHTML(document.getElementById('langues').value);
+    const qualHTML = buildBadgesHTML(document.getElementById('qualites').value);
+
+    let expHTML = '';
+    document.querySelectorAll('#experiences-container .block-dynamic').forEach(block => {
+        const poste = block.querySelector('.exp-poste').value.trim() || "Poste occupé";
+        const ent = block.querySelector('.exp-entreprise').value.trim() || "Entreprise";
+        const deb = block.querySelector('.exp-debut').value.trim() || "Début";
+        const fin = block.querySelector('.exp-fin').value.trim() || "Fin";
+        const brut = block.querySelector('.exp-missions-finales').value;
+        const li = brut.split('\n').filter(l => l.trim() !== '').map(l => `<li>${l.replace(/^•\s*/, '').trim()}</li>`).join('');
+        expHTML += `<div class="cv-item"><p class="cv-item-title">${poste}</p><div class="cv-item-sub"><span>${ent}</span><span>${deb} - ${fin}</span></div><ul class="cv-item-desc">${li}</ul></div>`;
+    });
+
+    let formHTML = '';
+    document.querySelectorAll('#formations-container .block-dynamic').forEach(block => {
+        const dip = block.querySelector('.form-diplome').value.trim() || "Intitulé du diplôme";
+        const date = block.querySelector('.form-date').value.trim() || "Date";
+        const ecole = block.querySelector('.form-ecole').value.trim() || "Établissement - Ville";
+        formHTML += `<div class="cv-item"><p class="cv-item-title">${dip}</p><div class="cv-item-sub"><span>${ecole}</span><span>${date}</span></div></div>`;
+    });
+
+    if (theme === 'theme-minimal') {
+        target.innerHTML = `
+            <div class="cv-left">
+                <div class="cv-header-grid"><h2>${p} ${n}</h2><div class="cv-title-main">${titre}</div></div>
+                <div class="contact-minimal-wrapper">
+                    <span class="cv-meta-label">Adresse :</span><span class="cv-meta-value">${adresse}</span>
+                    <span class="cv-meta-label">Téléphone :</span><span class="cv-meta-value">${tel}</span>
+                    <span class="cv-meta-label">Email :</span><span class="cv-meta-value">${mail}</span>
+                    <span class="cv-meta-label">Âge :</span><span class="cv-meta-value">${age}</span>
+                    ${permis ? `<span class="cv-meta-label">Permis :</span><span class="cv-meta-value">${permis}</span>` : ''}
+                </div>
+                <div class="cv-section" style="max-width: 100%; margin: 25px 0 10px 0;"><p style="margin:0; font-size:13px; line-height:1.6; color:#222; text-align: justify;">${profil}</p></div>
+                <div class="cv-section"><h3>Compétences & Langues</h3><div style="text-align:left; margin-bottom: 5px;">${compHTML}</div><div style="text-align:left;">${langHTML} ${qualHTML}</div></div>
+            </div>
+            <div class="cv-right" style="grid-column: span 2;">
+                <div class="cv-section"><h3>Expériences Professionnelles</h3>${expHTML || '<p style="font-style:italic; font-size:11px;">Aucune expérience</p>'}</div>
+                <div class="cv-section"><h3>Diplômes & Formations</h3>${formHTML || '<p style="font-style:italic; font-size:11px;">Aucune formation</p>'}</div>
+            </div>`;
+    } else if (theme === 'theme-creatif') {
+        target.innerHTML = `
+            <div class="cv-left">
+                <div style="text-align:left; margin-bottom:30px;"><h2>${p}</h2><h2 style="font-weight:300; color: #2d2522; margin-top:2px;">${n}</h2></div>
+                <div class="cv-section"><h3>Profil</h3><p style="font-size:12.5px; line-height:1.5; margin:5px 0; text-align:left; white-space: pre-line;">${profil}</p></div>
+                <div class="cv-section"><h3>Contact</h3><span class="cv-meta-label">Adresse</span><span class="cv-meta-value">${adresse}</span><span class="cv-meta-label">Téléphone</span><span class="cv-meta-value">${tel}</span><span class="cv-meta-label">Email</span><span class="cv-meta-value">${mail}</span><span class="cv-meta-label">Âge</span><span class="cv-meta-value">${age}</span>${permis ? `<span class="cv-meta-label">Permis</span><span class="cv-meta-value">${permis}</span>` : ''}</div>
+                <div class="cv-section"><h3>Compétences</h3><div>${compHTML}</div></div>
+                <div class="cv-section"><h3>Langues</h3><div>${langHTML}</div></div>
+                <div class="cv-section"><h3>Qualités</h3><div>${qualHTML}</div></div>
+            </div>
+            <div class="cv-right">
+                <div class="cv-header-box"><div class="cv-title-main">${titre}</div></div>
+                <div class="cv-section"><h3>Expériences Professionnelles</h3><div>${expHTML || '<p style="font-style:italic; font-size:11px;">Aucune expérience</p>'}</div></div>
+                <div class="cv-section"><h3>Diplômes & Formations</h3><div>${formHTML || '<p style="font-style:italic; font-size:11px;">Aucune formation</p>'}</div></div>
+            </div>`;
+    } else if (theme === 'theme-tech') {
+        target.innerHTML = `
+            <div class="cv-left">
+                <div style="text-align:left; margin-bottom:25px;"><h2>${p}</h2><h2 style="font-weight:300; color: #94a3b8; margin-top:2px;">${n}</h2></div>
+                <div class="cv-section"><h3>Profil</h3><p style="font-size:12px; line-height:1.4; margin:5px 0; opacity:0.8;">${profil}</p></div>
+                <div class="cv-section"><h3>Contact</h3><span class="cv-meta-label">Adresse</span><span class="cv-meta-value">${adresse}</span><span class="cv-meta-label">Téléphone</span><span class="cv-meta-value">${tel}</span><span class="cv-meta-label">Email</span><span class="cv-meta-value">${mail}</span><span class="cv-meta-label">Âge</span><span class="cv-meta-value">${age}</span>${permis ? `<span class="cv-meta-label">Permis</span><span class="cv-meta-value">${permis}</span>` : ''}</div>
+                <div class="cv-section"><h3>Compétences</h3><div>${compHTML}</div></div>
+                <div class="cv-section"><h3>Langues</h3><div>${langHTML}</div></div>
+                <div class="cv-section"><h3>Atouts</h3><div>${qualHTML}</div></div>
+            </div>
+            <div class="cv-right">
+                <div class="cv-header-box"><div class="cv-title-main">${titre}</div></div>
+                <div class="cv-section"><h3>Expériences</h3><div>${expHTML || '<p style="font-style:italic; font-size:11px;">Aucune expérience</p>'}</div></div>
+                <div class="cv-section"><h3>Formation</h3><div>${formHTML || '<p style="font-style:italic; font-size:11px;">Aucune formation</p>'}</div></div>
+            </div>`;
+    } else if (theme === 'theme-classic') {
+        target.innerHTML = `
+            <div class="cv-header-grid" style="grid-column: span 2; width: 100%;">
+                <div><h2>${p} ${n}</h2><div class="cv-title-main" style="margin-top:5px; margin-bottom:0;">${titre}</div></div>
+                <div class="contact-classic-right">${adresse}<br>Tél : ${tel}<br>${mail}<br>${age}${permis ? ` • ${permis}` : ''}</div>
+            </div>
+            <div class="cv-right" style="grid-column: span 2; width: 100%; padding: 0 5px;">
+                <div class="cv-section"><p style="font-size:12.5px; text-align:justify; margin: 0 0 10px 0;">${profil}</p></div>
+                <div class="cv-section"><h3>Compétences & Atouts</h3><p style="margin:4px 0; font-size:12px;">${compHTML} ${qualHTML} ${langHTML}</p></div>
+                <div class="cv-section"><h3>Expériences Professionnelles</h3>${expHTML || '<p style="font-style:italic; font-size:11px;">Aucune expérience</p>'}</div>
+                <div class="cv-section"><h3>Diplômes & Formations</h3>${formHTML || '<p style="font-style:italic; font-size:11px;">Aucune formation</p>'}</div>
+            </div>`;
+    } else {
+        target.innerHTML = `
+            <div class="cv-left">
+                <div style="text-align:left; margin-bottom:25px;"><h2>${p}</h2><h2 style="font-weight:300; color: inherit;">${n}</h2></div>
+                <div class="cv-section"><h3>Profil</h3><p style="font-size:12px; line-height:1.4; margin:5px 0; white-space: pre-line;">${profil}</p></div>
+                <div class="cv-section"><h3>Contact</h3><span class="cv-meta-label">Adresse</span><span class="cv-meta-value">${adresse}</span><span class="cv-meta-label">Téléphone</span><span class="cv-meta-value">${tel}</span><span class="cv-meta-label">Email</span><span class="cv-meta-value">${mail}</span><span class="cv-meta-label">Âge</span><span class="cv-meta-value">${age}</span>${permis ? `<span class="cv-meta-label">Permis</span><span class="cv-meta-value">${permis}</span>` : ''}</div>
+                <div class="cv-section"><h3>Compétences</h3><div>${compHTML}</div></div>
+                <div class="cv-section"><h3>Langues</h3><div>${langHTML}</div></div>
+                <div class="cv-section"><h3>Qualités</h3><div>${qualHTML}</div></div>
+            </div>
+            <div class="cv-right">
+                <div class="cv-header-box"><div class="cv-title-main">${titre}</div></div>
+                <div class="cv-section"><h3>Expériences Professionnelles</h3><div>${expHTML || '<p style="font-style:italic; font-size:11px;">Aucune expérience</p>'}</div></div>
+                <div class="cv-section"><h3>Formation</h3><div>${formHTML || '<p style="font-style:italic; font-size:11px;">Aucune formation</p>'}</div></div>
+            </div>`;
+    }
+
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('cv-preview').style.display = 'block';
+    window.scrollTo(0, 0);
+
+    setTimeout(() => {
+        const alertBox = document.getElementById('page-overflow-alert');
+        if (target.scrollHeight > target.clientHeight + 4) { alertBox.style.display = 'block'; } 
+        else { alertBox.style.display = 'none'; }
+    }, 250);
+}
+
+function retourFormulaire() {
+    document.getElementById('form-container').style.display = 'block';
+    document.getElementById('cv-preview').style.display = 'none';
+}
+
+ajouterExperience();
+ajouterFormation();
+</script>
+</body>
+</html>
